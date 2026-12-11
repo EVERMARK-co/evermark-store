@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evermark — Everyday essentials</title>
+<style>
+:root{--ink:#20231f;--muted:#686d65;--paper:#f7f6f1;--line:#e5e3da;--accent:#304b3d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font-size:22px;font-weight:800;letter-spacing:2px}.tag{color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:auto;padding:52px 7%}.hero{padding:45px 0 55px;max-width:650px}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-size:12px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.03;margin:15px 0}
+p{color:var(--muted)}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.art{height:220px;display:grid;place-items:center;background:#e9e8df;color:#455448;font-size:26px;font-weight:bold;letter-spacing:3px}
+.card:nth-child(2) .art{background:#e5e9e3}.card:nth-child(3) .art{background:#eee6dc}.card:nth-child(4) .art{background:#e6e5ec}
+.details{padding:18px}.details h3{margin:0 0 5px}.price{font-weight:bold;color:var(--ink)}
+button{border:0;background:var(--accent);color:white;padding:12px 17px;border-radius:6px;cursor:pointer;font-weight:bold}
+form{margin-top:45px;background:white;border:1px solid var(--line);border-radius:12px;padding:24px;max-width:620px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line);border-radius:6px;font:inherit}
+label{font-size:14px;font-weight:bold}footer{padding:28px 7%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:600px){main{padding-top:30px}.hero{padding:25px 0 38px}}
+</style>
+</head>
+<body>
+<header><div class="logo">EVERMARK</div><div class="tag">Considered everyday essentials</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Simple things. Chosen well.</div>
+<h1>Everyday essentials, made more personal.</h1>
+<p>Thoughtful designs for the things you use every day. Explore our first collection and send us an enquiry.</p>
+</section>
+<div class="products">
+<article class="card"><div class="art">EVERMARK</div><div class="details"><h3>Minimal Graphic Tee</h3><p>Easy everyday style.</p><div class="price">₹699</div></div></article>
+<article class="card"><div class="art">CARRY LIGHT</div><div class="details"><h3>Everyday Tote</h3><p>A simple carry-all.</p><div class="price">₹499</div></div></article>
+<article class="card"><div class="art">LESS, BETTER</div><div class="details"><h3>Classic Statement Tee</h3><p>Clean, understated design.</p><div class="price">₹699</div></div></article>
+<article class="card"><div class="art">DAILY GOODS</div><div class="details"><h3>Canvas Tote</h3><p>Made for daily use.</p><div class="price">₹499</div></div></article>
+</div>
+<form id="enquiry">
+<h2>Product enquiry</h2><p>Tell us what you're interested in. This demo sends your enquiry to WhatsApp.</p>
+<label for="product">Product</label><select id="product"><option>Minimal Graphic Tee — ₹699</option><option>Everyday Tote — ₹499</option><option>Classic Statement Tee — ₹699</option><option>Canvas Tote — ₹499</option></select>
+<label for="name">Your name</label><input id="name" required placeholder="Name">
+<label for="phone">Your phone number</label><input id="phone" required placeholder="Phone number">
+<label for="message">Message (optional)</label><textarea id="message" rows="3" placeholder="Size, colour or any question"></textarea>
+<button type="submit">Send enquiry on WhatsApp</button>
+<p id="note" style="font-size:12px">Store owner: replace the placeholder WhatsApp number in the code before publishing.</p>
+</form>
+</main>
+<footer>© 2026 Evermark. Product images and supplier details are placeholders. Confirm availability, pricing, delivery, returns and taxes before taking orders.</footer>
+<script>
+document.getElementById('enquiry').addEventListener('submit',function(e){
+e.preventDefault();
+const number='91XXXXXXXXXX';
+const msg=`Hello, I'm ${document.getElementById('name').value}. I'm interested in ${document.getElementById('product').value}. My phone: ${document.getElementById('phone').value}. ${document.getElementById('message').value}`;
+if(number.includes('X')){alert('Store setup incomplete: replace 91XXXXXXXXXX in index.html with your WhatsApp number first.');return;}
+window.open('https://wa.me/'+number+'?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body></html>
